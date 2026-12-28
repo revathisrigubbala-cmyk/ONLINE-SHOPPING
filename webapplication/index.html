@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Online Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f6f3;
+    color: #222;
+}
+
+header {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    letter-spacing: 3px;
+}
+
+nav {
+    background: #333;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+}
+
+.hero {
+    background: linear-gradient(#0007,#0007),
+    url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1500")
+    center/cover;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h2 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero button {
+    padding: 14px 30px;
+    background: #d8a66b;
+    border: none;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+section {
+    padding: 40px 5%;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.filters {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.filters button {
+    padding: 12px 20px;
+    background: #222;
+    color: white;
+    border: none;
+    margin: 5px;
+}
+
+#search {
+    display: block;
+    margin: 20px auto;
+    padding: 13px;
+    width: 90%;
+    max-width: 400px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.product img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.product h3 {
+    margin: 12px;
+}
+
+.price {
+    color: #a36c32;
+    font-weight: bold;
+    font-size: 20px;
+    margin: 12px;
+}
+
+.product button {
+    background: #222;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    border: none;
+}
+
+.cart, .checkout, .about {
+    background: white;
+    margin: 20px;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.cart-item {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.remove {
+    background: #c33;
+    color: white;
+    border: none;
+    padding: 7px;
+}
+
+.checkout input,
+.checkout textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 12px 0;
+    border: 1px solid #ccc;
+}
+
+.checkout button {
+    background: #222;
+    color: white;
+    padding: 14px;
+    width: 100%;
+    border: none;
+}
+
+footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+@media(max-width:600px) {
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .cart, .checkout, .about {
+        margin: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MY ONLINE STORE</h1>
+    <p>Fashion For Everyone</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#cart">Cart</a>
+    <a href="#about">About</a>
+</nav>
+
+<div class="hero" id="home">
+    <div>
+        <h2>Discover Your Style</h2>
+        <p>Latest Fashion Collection 2026</p>
+        <button onclick="location.href='#shop'">
+            SHOP NOW
+        </button>
+    </div>
+</div>
+
+<section id="shop">
+    <h2>OUR PRODUCTS</h2>
+
+    <div class="filters">
+        <button onclick="filter('All')">All</button>
+        <button onclick="filter('Men')">Men</button>
+        <button onclick="filter('Women')">Women</button>
+        <button onclick="filter('Accessories')">Accessories</button>
+    </div>
+
+    <input id="search"
+    placeholder="Search products..."
+    oninput="searchProducts()">
+
+    <div class="products" id="products"></div>
+</section>
+
+<section class="cart" id="cart">
+    <h2>MY SHOPPING CART</h2>
+
+    <div id="cartItems">
+        Your cart is empty.
+    </div>
+
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <button onclick="clearCart()">Clear Cart</button>
+</section>
+
+<section class="checkout">
+    <h2>Customer Details</h2>
+
+    <form onsubmit="placeOrder(event)">
+        <input id="name" placeholder="Your Name" required>
+
+        <input id="phone"
+        type="tel"
+        pattern="[0-9]{10}"
+        placeholder="Phone Number"
+        required>
+
+        <textarea id="address"
+        placeholder="Delivery Address"
+        required></textarea>
+
+        <button type="submit">PLACE ORDER</button>
+    </form>
+
+    <p id="message"></p>
+</section>
+
+<section class="about" id="about">
+    <h2>ABOUT US</h2>
+    <p>
+        Welcome to My Online Store.
+        We provide stylish clothing for men and women
+        at affordable prices.
+        Shop your favourite fashion with us!
+    </p>
+</section>
+
+<footer>
+    <h3>MY ONLINE STORE</h3>
+    <p>Fashion For Everyone</p>
+    <p>© 2026 My Online Store</p>
+</footer>
+
+<script>
+
+const products = [
+    {
+        id:1,
+        name:"Men Casual Shirt",
+        category:"Men",
+        price:799,
+        image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500"
+    },
+    {
+        id:2,
+        name:"Women Summer Dress",
+        category:"Women",
+        price:1299,
+        image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500"
+    },
+    {
+        id:3,
+        name:"Men Jacket",
+        category:"Men",
+        price:1799,
+        image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500"
+    },
+    {
+        id:4,
+        name:"Women Top",
+        category:"Women",
+        price:699,
+        image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=500"
+    },
+    {
+        id:5,
+        name:"Sunglasses",
+        category:"Accessories",
+        price:499,
+        image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"
+    },
+    {
+        id:6,
+        name:"Fashion Handbag",
+        category:"Accessories",
+        price:999,
+        image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"
+    }
+];
+
+let cart = [];
+
+function displayProducts(list) {
+
+    let output = "";
+
+    list.forEach(p => {
+
+        output += `
+        <div class="product">
+
+            <img src="${p.image}" alt="${p.name}">
+
+            <h3>${p.name}</h3>
+
+            <p>${p.category}</p>
+
+            <p class="price">₹${p.price}</p>
+
+            <button onclick="addCart(${p.id})">
+                ADD TO CART
+            </button>
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById("products").innerHTML =
+    output || "<p>No products found.</p>";
+}
+
+function addCart(id) {
+
+    let item = cart.find(p => p.id === id);
+
+    if(item) {
+        item.qty++;
+    } else {
+        let product = products.find(p => p.id === id);
+        cart.push({...product, qty:1});
+    }
+
+    showCart();
+}
+
+function showCart() {
+
+    let output = "";
+    let total = 0;
+
+    cart.forEach(item => {
+
+        total += item.price * item.qty;
+
+        output += `
+        <div class="cart-item">
+
+            <span>
+                ${item.name} x ${item.qty}
+                = ₹${item.price * item.qty}
+            </span>
+
+            <button class="remove"
+            onclick="removeCart(${item.id})">
+                Remove
+            </button>
+
+        </div>
+        `;
+    });
+
+    document.getElementById("cartItems").innerHTML =
+    output || "Your cart is empty.";
+
+    document.getElementById("total").innerText = total;
+}
+
+function removeCart(id) {
+
+    let item = cart.find(p => p.id === id);
+
+    if(item.qty > 1) {
+        item.qty--;
+    } else {
+        cart = cart.filter(p => p.id !== id);
+    }
+
+    showCart();
+}
+
+function clearCart() {
+    cart = [];
+    showCart();
+}
+
+function filter(category) {
+
+    if(category === "All") {
+        displayProducts(products);
+    } else {
+        displayProducts(
+            products.filter(p => p.category === category)
+        );
+    }
+}
+
+function searchProducts() {
+
+    let value = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+    let result = products.filter(p =>
+        p.name.toLowerCase().includes(value)
+    );
+
+    displayProducts(result);
+}
+
+function placeOrder(event) {
+
+    event.preventDefault();
+
+    if(cart.length === 0) {
+        alert("Please add products to cart!");
+        return;
+    }
+
+    let name = document.getElementById("name").value;
+    let total = cart.reduce(
+        (sum,p) => sum + p.price * p.qty, 0
+    );
+
+    document.getElementById("message").innerText =
+    "Thank you " + name +
+    "! Demo order total: ₹" + total +
+    ". No actual order was submitted.";
+
+    cart = [];
+    showCart();
+    event.target.reset();
+}
+
+displayProducts(products);
+showCart();
+
+</script>
+
+</body>
+</html>
